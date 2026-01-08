@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Bengaluru UHI Explorer</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Leaflet -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+    <!-- Charts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Poppins, sans-serif;
+            background: #f4f6fb;
+        }
+
+        /* ---------------- NAVBAR ---------------- */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            height: 70px;
+            background: #fff;
+            border-bottom: 1px solid #e5e5e5;
+            z-index: 1000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .navbar-inner {
+            width: 100%;
+            max-width: 1500px;
+            padding: 0 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: 800;
+            color: #ff6a3d;
+        }
+
+        .nav-right a {
+            margin-left: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            color: #333;
+        }
+
+        /* ---------------- TOP PANEL ---------------- */
+        .top-section {
+            margin-top: 90px;
+            display: flex;
+            height: 500px;
+            padding: 20px;
+            gap: 20px;
+        }
+
+        /* ---------------- SIDEBAR ---------------- */
+        .sidebar {
+            width: 360px;
+            padding: 20px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            overflow-y: auto;
+        }
+
+        .sidebar-heading {
+            font-size: 20px;
+            font-weight: 800;
+            margin-bottom: 18px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #e5e5e5;
+        }
+
+        /* tabs */
+        .sidebar-tabs {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .tab-btn {
+            padding: 9px 18px;
+            border-radius: 30px;
+            border: 2px solid #ddd;
+            background: white;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .tab-btn.active {
+            border-color: #4a8bff;
+            background: #eaf1ff;
+            color: #1a4ccc;
+        }
+
+        /* cards */
+        .card {
+            background: #fff;
+            padding: 16px;
+            border-radius: 12px;
+            margin-bottom: 18px;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+        }
+
+        .box-title {
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .metric {
+            font-size: 32px;
+            font-weight: 900;
+            color: #ff6a3d;
+        }
+
+        /* map */
+        #map {
+            flex: 1;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+        }
+
+        /* ---------------- RESULT BLOCKS ---------------- */
+        .cap-card {
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 28px;
+            margin: 25px auto;
+            width: calc(100% - 60px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+        }
+
+        .cap-icon {
+            font-size: 28px;
+        }
+
+        .cap-title {
+            font-size: 22px;
+            font-weight: 800;
+            margin-top: 10px;
+        }
+
+        .cap-desc {
+            font-size: 15px;
+            color: #555;
+            margin-bottom: 20px;
+        }
+
+        .suggestion-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 22px;
+        }
+
+        .suggestion-card {
+            background: white;
+            border-radius: 20px;
+            padding: 22px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.10);
+            border: 1px solid #e8e8e8;
+        }
+
+        .suggestion-icon {
+            font-size: 30px;
+            margin-bottom: 12px;
+        }
+
+        .suggestion-title {
+            font-size: 19px;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .suggestion-desc {
+            font-size: 14px;
+            color: #555;
+            line-height: 1.6;
+        }
+
+        .health-card {
+            background: #fff5f5;
+            border: 1px solid #ffcccc;
+        }
+
+        /* ---------------- CHARTS ---------------- */
+        .chart-section {
+            width: calc(100% - 60px);
+            margin: 40px auto;
+            background: white;
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+        }
+
+        .chart-section-title {
+            font-size: 22px;
+            font-weight: 800;
+            margin-bottom: 15px;
+        }
+
+        .chart-wrapper {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .chart-box {
+            width: 260px;
+            text-align: center;
+            background: white;
+            border-radius: 16px;
+            padding: 15px;
+            border: 1px solid #e6e6e6;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.10);
+        }
+
+        canvas {
+            width: 230px !important;
+            height: 230px !important;
+        }
+
+        /* TABLE */
+        .compare-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            font-size: 15px;
+        }
+
+        .compare-table th, .compare-table td {
+            border: 1px solid #ddd;
+            padding: 10px 15px;
+            text-align: center;
+        }
+
+        .compare-table th {
+            background: #f0f4ff;
+            font-weight: 700;
+        }
+
+    </style>
+</head>
+
+
+
+<body>
+
+<div class="navbar">
+    <div class="navbar-inner">
+
+        <span class="logo">🔥 Bengaluru GeoAI – Heat Island Explorer</span>
+
+        <div class="nav-right">
+            <a href="/">Home</a>
+            <a href="/explore">Explore</a>
+        </div>
+
+    </div>
+</div>
+
+
+<!-- TOP SECTION -->
+<div class="top-section">
+
+    <div class="sidebar">
+
+        <div class="sidebar-heading">🔥 Prediction Panel</div>
+
+        <div class="sidebar-tabs">
+            <div id="tabTemp" class="tab-btn active"><i class="fa-solid fa-temperature-three-quarters"></i> Temp</div>
+            <div id="tabFeat" class="tab-btn"><i class="fa-solid fa-chart-simple"></i> Features</div>
+            <div id="tabSim" class="tab-btn"><i class="fa-solid fa-sliders"></i> Sim</div>
+        </div>
+
+        <!-- Temp panel -->
+        <div id="tabTempPanel">
+            <div class="card">
+                <div class="box-title">📍 Selected Location</div>
+                <div id="coords">Click on map…</div>
+            </div>
+
+            <div class="card">
+                <div class="box-title">🌡 Predicted Temperature</div>
+                <div class="metric" id="predTemp">-- °C</div>
+                <small id="actualTemp">Actual LST: -- °C</small>
+            </div>
+        </div>
+
+        <!-- Features -->
+        <div id="tabFeatPanel" style="display:none;">
+            <div class="card">
+                <div class="box-title">📊 Model Features</div>
+                <ul id="featList"></ul>
+            </div>
+        </div>
+
+        <!-- Simulation -->
+        <div id="tabSimPanel" style="display:none;">
+            <div class="card">
+                <div class="box-title">🎛 What-if Simulation</div>
+
+                NDVI <input type="range" min="0" max="0.7" step="0.01" id="s_ndvi"><br><br>
+                Building Density <input type="range" min="0" max="8" step="0.1" id="s_bd"><br><br>
+                Nightlights <input type="range" min="0" max="150" step="1" id="s_ntl">
+
+                <button onclick="runSim()" style="margin-top:10px;">Run Simulation</button>
+            </div>
+        </div>
+
+    </div>
+
+    <div id="map"></div>
+</div>
+
+
+<!-- MITIGATION -->
+<div class="cap-card">
+    <div class="cap-icon">🌿</div>
+    <div class="cap-title">Mitigation Strategies</div>
+    <div class="cap-desc">AI-generated actions to reduce UHI effect based on this location.</div>
+
+    <div id="mitigationGrid" class="suggestion-grid"></div>
+</div>
+
+<!-- ENERGY -->
+<div class="cap-card">
+    <div class="cap-icon">⚡</div>
+    <div class="cap-title">Energy Optimization</div>
+    <div class="cap-desc">Reduce cooling load & energy consumption through smart interventions.</div>
+
+    <div id="energyGrid" class="suggestion-grid"></div>
+</div>
+
+<!-- HEALTH -->
+<div class="cap-card">
+    <div class="cap-icon">❤️‍🩹</div>
+    <div class="cap-title">Health Effects</div>
+    <div class="cap-desc">Health impacts based on predicted heat stress severity.</div>
+
+    <div id="healthGrid" class="suggestion-grid"></div>
+</div>
+
+<!-- COMPARISON TABLE -->
+<div class="cap-card">
+    <div class="cap-icon">📊</div>
+    <div class="cap-title">Before vs After Simulation</div>
+    <div class="cap-desc">Compare Actual LST vs Predicted Temperature.</div>
+
+    <table class="compare-table">
+        <tr>
+            <th>Measure</th>
+            <th>Actual LST (°C)</th>
+            <th>Predicted Temp (°C)</th>
+        </tr>
+        <tr>
+            <td>Temperature</td>
+            <td id="tableActual">--</td>
+            <td id="tablePredicted">--</td>
+        </tr>
+    </table>
+</div>
+
+
+<!-- CHARTS -->
+<div class="chart-section">
+    <div class="chart-section-title">📈 Cooling Visualization</div>
+
+    <div class="chart-wrapper">
+
+        <div class="chart-box">
+            <div class="chart-label">Bar Chart</div>
+            <canvas id="barChart"></canvas>
+        </div>
+
+        <div class="chart-box">
+            <div class="chart-label">Line Chart</div>
+            <canvas id="lineChart"></canvas>
+        </div>
+
+    </div>
+</div>
+
+
+<!-- MAP SCRIPT -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<script>
+var map = L.map("map").setView([12.97, 77.59], 12);
+L.tileLayer("https://mt1.google.com/vt/lyrs=y&x={x}&y={y}&z={z}", { attribution: "Google" }).addTo(map);
+
+let marker = null;
+
+/* TAB LOGIC */
+function switchTab(tab) {
+    document.querySelectorAll(".tab-btn").forEach(btn => btn.classList.remove("active"));
+    document.querySelectorAll("#tabTempPanel, #tabFeatPanel, #tabSimPanel").forEach(p => p.style.display = "none");
+
+    if(tab === "temp") { tabTemp.classList.add("active"); tabTempPanel.style.display = "block"; }
+    if(tab === "feat") { tabFeat.classList.add("active"); tabFeatPanel.style.display = "block"; }
+    if(tab === "sim") { tabSim.classList.add("active"); tabSimPanel.style.display = "block"; }
+}
+
+tabTemp.onclick = () => switchTab("temp");
+tabFeat.onclick = () => switchTab("feat");
+tabSim.onclick = () => switchTab("sim");
+
+map.on("click", function(e) {
+    let lat = e.latlng.lat;
+    let lon = e.latlng.lng;
+
+    if(lat < 12.83 || lat > 13.12 || lon < 77.40 || lon > 77.78){
+        alert("Click inside Bengaluru boundary!");
+        return;
+    }
+
+    coords.innerText = lat.toFixed(5) + ", " + lon.toFixed(5);
+
+    if(marker) marker.remove();
+    marker = L.marker([lat, lon]).addTo(map);
+
+    predict(lat, lon);
+});
+
+function predict(lat, lon) {
+    fetch("/submit_predict", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({lat, lon})
+    })
+    .then(r => r.json())
+    .then(d => poll(d.task_id));
+}
+
+function poll(id) {
+    fetch("/task_status/" + id)
+        .then(r => r.json())
+        .then(data => {
+            if(data.status === "done") render(data.result);
+            else setTimeout(() => poll(id), 300);
+        });
+}
+
+/* =================== RENDER MAIN RESULT =================== */
+let barChartInstance, lineChartInstance;
+
+function render(res) {
+
+    predTemp.innerHTML = res.predicted_LST_C + " °C";
+    actualTemp.innerHTML = "Actual LST: " + res.actual_LST_C + " °C";
+
+    tableActual.innerHTML = res.actual_LST_C;
+    tablePredicted.innerHTML = res.predicted_LST_C;
+
+    featList.innerHTML = "";
+    for(let k in res.features){
+        featList.innerHTML += `<li>${k}: ${res.features[k]}</li>`;
+    }
+
+    mitigationGrid.innerHTML = "";
+    energyGrid.innerHTML = "";
+    healthGrid.innerHTML = "";
+
+    res.mitigation.forEach(s => { mitigationGrid.innerHTML += cardHTML("🌿", s); });
+    res.energy.forEach(s => { energyGrid.innerHTML += cardHTML("⚡", s); });
+    res.health.forEach(h => { healthGrid.innerHTML += healthCardHTML(h); });
+
+    drawCharts(res.actual_LST_C, res.predicted_LST_C);
+}
+
+function cardHTML(icon, text) {
+    let parts = text.split("→");
+    return `
+        <div class="suggestion-card">
+            <div class="suggestion-icon">${icon}</div>
+            <div class="suggestion-title">${parts[0]}</div>
+            <div class="suggestion-desc">${parts[1] || ""}</div>
+        </div>
+    `;
+}
+
+function healthCardHTML(text) {
+    let parts = text.split("–");
+    return `
+        <div class="suggestion-card health-card">
+            <div class="suggestion-icon">❤️‍🩹</div>
+            <div class="suggestion-title">${parts[0]}</div>
+            <div class="suggestion-desc">${parts[1] || ""}</div>
+        </div>
+    `;
+}
+
+function runSim() {
+    if(coords.innerText.includes("Click")) {
+        alert("Select location first!");
+        return;
+    }
+
+    let [lat, lon] = coords.innerText.split(",");
+
+    fetch("/submit_predict", {
+        method:"POST",
+        headers: {"Content-Type":"application/json"},
+        body: JSON.stringify({
+            lat: parseFloat(lat),
+            lon: parseFloat(lon),
+            whatif:{
+                NDVI: parseFloat(s_ndvi.value),
+                Building_Density: parseFloat(s_bd.value),
+                Nightlights: parseFloat(s_ntl.value)
+            }
+        })
+    })
+    .then(r => r.json())
+    .then(d => poll(d.task_id));
+}
+
+
+/* =================== DRAW CHARTS =================== */
+
+function drawCharts(actual, predicted) {
+
+    if (barChartInstance) barChartInstance.destroy();
+    if (lineChartInstance) lineChartInstance.destroy();
+
+    barChartInstance = new Chart(barChart.getContext("2d"), {
+        type: "bar",
+        data: {
+            labels: ["Actual", "Predicted"],
+            datasets: [{
+                label: "Temperature (°C)",
+                data: [actual, predicted],
+                backgroundColor: ["#4a90e2", "#ff6a3d"],
+                borderRadius: 8
+            }]
+        },
+        options: { responsive: true, maintainAspectRatio: false }
+    });
+
+    lineChartInstance = new Chart(lineChart.getContext("2d"), {
+        type: "line",
+        data: {
+            labels: ["Actual", "Predicted"],
+            datasets: [{
+                label: "Temperature Change",
+                data: [actual, predicted],
+                borderColor: "#ff6a3d",
+                borderWidth: 3,
+                pointRadius: 5,
+                pointBackgroundColor: "#4a90e2",
+                tension: 0.4
+            }]
+        },
+        options: { responsive: true, maintainAspectRatio: false }
+    });
+}
+
+</script>
+
+</body>
+</html>

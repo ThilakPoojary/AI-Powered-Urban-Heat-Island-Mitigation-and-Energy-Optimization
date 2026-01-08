@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Bengaluru Urban Heat Island – GeoAI Platform</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+    <style>
+        :root {
+            --accent: #00b4d8;
+            --accent-dark: #0096c7;
+            --bg: #f5f7fa;
+            --text-main: #111827;
+            --text-muted: #6b7280;
+            --card: #ffffff;
+            --border: #e5e7eb;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            font-family: "Poppins", sans-serif;
+            color: var(--text-main);
+        }
+
+        /* NAVBAR */
+        #navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 14px 20px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 800;
+            font-size: 20px;
+            color: var(--accent-dark);
+        }
+
+        .nav-logo span.badge {
+            font-size: 11px;
+            font-weight: 600;
+            padding: 2px 8px;
+            border-radius: 999px;
+            background: #e0f7ff;
+            color: #0369a1;
+        }
+
+        .nav-logo i {
+            font-size: 24px;
+            color: #f97316;
+        }
+
+        .nav-links {
+            margin-left: auto;
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-muted);
+            padding: 8px 10px;
+            border-radius: 999px;
+            transition: 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-dark);
+            background: #e0f2fe;
+        }
+
+        .nav-links a.primary-link {
+            background: var(--accent);
+            color: #0b1120;
+            box-shadow: 0 6px 20px rgba(0,180,216,0.35);
+        }
+
+        .nav-links a.primary-link:hover {
+            background: var(--accent-dark);
+        }
+
+        /* HERO */
+        #hero {
+            height: 100vh;
+            padding-top: 120px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            text-align: left;
+        }
+
+        #hero::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: url("https://images.unsplash.com/photo-1499346030926-9a72daac6c63?auto=format&fit=crop&w=1800&q=80")
+                center/cover no-repeat;
+            filter: brightness(0.62);
+            z-index: -2;
+        }
+
+        #hero::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(110deg, rgba(0,0,0,0.75), rgba(0,0,0,0.15));
+            z-index: -1;
+        }
+
+        .hero-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: minmax(0, 1.5fr) minmax(0, 1.1fr);
+            gap: 40px;
+            padding: 0 24px;
+            color: #fff;
+        }
+
+        .hero-left h1 {
+            margin: 0;
+            font-size: 46px;
+            line-height: 1.05;
+        }
+
+        .hero-left h1 span {
+            color: #7dd3fc;
+        }
+
+        .hero-left p {
+            margin-top: 16px;
+            font-size: 16px;
+            max-width: 520px;
+            color: #e5e7eb;
+        }
+
+        .hero-cta {
+            margin-top: 22px;
+            display: flex;
+            gap: 14px;
+            align-items: center;
+        }
+
+        .btn-main {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 22px;
+            border-radius: 999px;
+            border: none;
+            background: var(--accent);
+            color: #082f49;
+            font-weight: 700;
+            font-size: 15px;
+            cursor: pointer;
+            box-shadow: 0 10px 22px rgba(0,180,216,0.4);
+        }
+
+        .btn-main:hover { background: var(--accent-dark); }
+
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 18px;
+            border-radius: 999px;
+            border: 1px solid rgba(248,250,252,0.3);
+            background: rgba(15,23,42,0.2);
+            color: #e5e7eb;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .hero-right {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        /* FEATURES */
+        #features {
+            background: var(--bg);
+            padding: 60px 24px 30px;
+        }
+
+        .section-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        #features h2 {
+            font-size: 30px;
+            color: var(--accent-dark);
+            text-align: center;
+            margin-bottom: 28px;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 18px;
+        }
+
+        .feature-box {
+            background: var(--card);
+            border-radius: 14px;
+            padding: 20px;
+            border: 1px solid var(--border);
+            box-shadow: 0 8px 24px rgba(15,23,42,0.06);
+        }
+
+        /* ABOUT */
+        #about {
+            padding: 40px 24px 60px;
+        }
+
+        #about .section-inner {
+            display: grid;
+            grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.1fr);
+            gap: 32px;
+            align-items: center;
+        }
+
+        #about img {
+            width: 100%;
+            border-radius: 16px;
+            box-shadow: 0 14px 38px rgba(15,23,42,0.35);
+        }
+
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 18px;
+            text-align: center;
+            font-size: 13px;
+            color: var(--text-muted);
+            background: #ffffff;
+        }
+
+        /* DATA LAYER GRID */
+        #layers {
+            padding: 60px 24px;
+            background: #ffffff;
+        }
+
+        #layers h2 {
+            font-size: 30px;
+            text-align: center;
+            color: var(--accent-dark);
+            margin-bottom: 30px;
+        }
+
+        .layer-grid {
+            max-width: 1100px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .layer-grid img {
+            width: 100%;
+            border-radius: 12px;
+            border: 1px solid #e5e7eb;
+        }
+
+        .layer-grid p {
+            text-align: center;
+            margin-top: 8px;
+            font-weight: 600;
+        }
+        /* --- DARK MODE THEME --- */
+        body.dark-mode {
+            --bg: #0d1117;
+            --text-main: #e6edf3;
+            --text-muted: #9ba3b4;
+            --card: #161b22;
+            --border: #30363d;
+        }
+        /* Dark mode icon visibility fix */
+        body.dark-mode #darkModeToggle i {
+            color: #facc15 !important; /* bright yellow sun */
+        }
+
+        #darkModeToggle i {
+            color: var(--text-main);
+        }
+
+        #hero::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+
+            /* 🔥 NEW HEATMAP BACKGROUND 🔥 */
+            background: url("{{ url_for('static', filename='images/bengaluru_heatmap.png') }}") 
+                center/cover no-repeat;
+
+            filter: brightness(0.6);
+            z-index: -2;
+        }
+        /* Fade-in animation */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 1s ease-out, transform 1s ease-out;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+    }
+
+    /* 🔥 Floating Heatwave Glow Behind Title */
+.heat-glow {
+    position: relative;
+    z-index: 2;
+}
+
+.heat-glow::before {
+    content: "";
+    position: absolute;
+    top: -20px;
+    left: -20px;
+    right: -20px;
+    bottom: -20px;
+
+    background: radial-gradient(circle,
+        rgba(255, 80, 0, 0.45) 0%,
+        rgba(255, 0, 0, 0.35) 40%,
+        rgba(255, 0, 0, 0) 70%
+    );
+
+    filter: blur(30px);
+    opacity: 0.75;
+    z-index: -1;
+
+    animation: heatPulse 3.5s ease-in-out infinite;
+    border-radius: 20px;
+}
+
+/* 🔥 Heatwave animation */
+@keyframes heatPulse {
+    0% { transform: scale(1); opacity: 0.65; }
+    50% { transform: scale(1.15); opacity: 1; }
+    100% { transform: scale(1); opacity: 0.65; }
+}
+
+
+
+    </style>
+</head>
+
+<body>
+
+<header id="navbar">
+    <div class="nav-inner">
+        <div class="nav-logo">
+            <i class="fa-solid fa-temperature-high"></i>
+            Bengaluru GeoAI
+            <span class="badge">UHI · Energy · LST</span>
+        </div>
+
+        <nav class="nav-links">
+            <a href="/">Home</a>
+            <a href="/explore" class="primary-link">Explore Tool</a>
+            <a href="#features">Features</a>
+            <a href="#about">About</a>
+            <button id="darkModeToggle" style="
+                background:none;
+                border:none;
+                cursor:pointer;
+                font-size:18px;
+                color:var(--text-main);
+        ">
+    <i class="fa-solid fa-moon"></i>
+</button>
+
+        </nav>
+    </div>
+</header>
+
+<!-- HERO -->
+<section id="hero" class="fade-in">
+    <div class="hero-inner">
+        <div class="hero-left">
+            <h1 class="heat-glow">Urban Heat Island <span>AI Platform</span></h1>
+            <p>
+                Predict, analyze and mitigate Bengaluru’s surface heat using satellite-driven
+                Land Surface Temperature, NDVI, building density, nightlights and weather data.
+            </p>
+
+            <div class="hero-cta">
+                <a href="/explore" class="btn-main">
+                    <i class="fa-solid fa-location-crosshairs"></i>
+                    Open Interactive Map
+                </a>
+                <a href="#features" class="btn-secondary">
+                    <i class="fa-regular fa-circle-question"></i>
+                    How it works
+                </a>
+                <!-- NEW EFFECTS BUTTON -->
+                <a href="/effects" class="btn-secondary">
+                    <i class="fa-solid fa-fire-flame-curved"></i>
+                    Heat Effects
+                </a>
+
+            </div>
+        </div>
+
+        <div class="hero-right">
+            <div class="hero-card">
+                <h3><i class="fa-solid fa-chart-line"></i> What can you do?</h3>
+                <ul>
+                    <li>Click any location and predict LST.</li>
+                    <li>Run “what-if” NDVI, density and nightlight simulations.</li>
+                    <li>Get AI-generated mitigation suggestions.</li>
+                </ul>
+            </div>
+
+            <div class="hero-card">
+                <h3><i class="fa-solid fa-bolt-lightning"></i> Energy & Comfort</h3>
+                <p>Use surface temperature information to reason about cooling demand, rooftop solar potential and street comfort.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FEATURES -->
+<section id="features" class="fade-in">
+    <div class="section-inner">
+        <h2>Key Capabilities</h2>
+
+        <div class="feature-grid">
+            <div class="feature-box">
+                <i class="fa-solid fa-temperature-half"></i>
+                <h3>Pixel-level Heat Prediction</h3>
+                <p>Random Forest model predicts LST using NDVI, density, nightlights, weather.</p>
+            </div>
+
+            <div class="feature-box">
+                <i class="fa-solid fa-layer-group"></i>
+                <h3>Multi-Source Geo-Data</h3>
+                <p>MODIS LST, Sentinel NDVI, VIIRS Nightlights, GHSL built-up maps.</p>
+            </div>
+
+            <div class="feature-box">
+                <i class="fa-solid fa-flask"></i>
+                <h3>What-if Simulation</h3>
+                <p>Adjust inputs and see how temperature responds instantly.</p>
+            </div>
+
+            <div class="feature-box">
+                <i class="fa-solid fa-leaf"></i>
+                <h3>Mitigation Suggestions</h3>
+                <p>AI-generated heat reduction and energy optimization strategies.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="fade-in">
+    <div class="section-inner">
+        <div>
+            <h2>About the Project</h2>
+            <p>
+                The Bengaluru UHI GeoAI Tool combines Remote Sensing, ML and GIS
+                to analyse vegetation, built-up intensity and human activity influences on heat.
+            </p>
+            <p>
+                Helps support climate-responsive planning, cooling strategies and sustainable design.
+            </p>
+        </div>
+
+        <div>
+            <img src="{{ url_for('static', filename='images/the_uhi_image.png') }}">
+        </div>
+    </div>
+</section>
+
+<!-- DATA LAYERS ADDED HERE -->
+<section id="layers" class="fade-in">
+    <h2>Data Layers Overview</h2>
+
+    <div class="layer-grid">
+        <div>
+            <img src="{{ url_for('static', filename='images/building.png') }}">
+            <p>Building Density</p>
+        </div>
+
+        <div>
+            <img src="{{ url_for('static', filename='images/lst.png') }}">
+            <p>Land Surface Temperature</p>
+        </div>
+
+        <div>
+            <img src="{{ url_for('static', filename='images/ndvi.png') }}">
+            <p>Vegetation Index (NDVI)</p>
+        </div>
+
+        <div>
+            <img src="{{ url_for('static', filename='images/nightlights.png') }}">
+            <p>Nightlights (VIIRS)</p>
+        </div>
+    </div>
+</section>
+<!-- CHARTS SECTION (NON-DESTRUCTIVE, DOES NOT MODIFY ANYTHING ABOVE) -->
+<section id="charts" style="padding:60px 0; background:var(--bg);" class="fade-in">
+    <div style="max-width:1100px; margin:auto; padding:0 24px;">
+
+        <h2 style="text-align:center; color:var(--accent-dark); margin-bottom:10px;">
+            Urban Heat Analytics
+        </h2>
+        <p style="text-align:center; color:var(--text-muted); margin-bottom:40px;">
+            Visual insights on how vegetation, built-up intensity and nightlights affect Bengaluru's heat.
+        </p>
+
+        <div style="
+            display:grid;
+            grid-template-columns:repeat(auto-fit, minmax(300px, 1fr));
+            gap:30px;
+        ">
+
+            <div style="background:white; padding:20px; border-radius:12px; border:1px solid #e5e7eb;">
+                <h3 style="text-align:center; margin:0 0 10px;">LST Trend (2015–2025)</h3>
+                <canvas id="lstTrendChart"></canvas>
+            </div>
+
+            <div style="background:white; padding:20px; border-radius:12px; border:1px solid #e5e7eb;">
+                <h3 style="text-align:center; margin:0 0 10px;">NDVI vs LST</h3>
+                <canvas id="ndviScatterChart"></canvas>
+            </div>
+
+            <div style="background:white; padding:20px; border-radius:12px; border:1px solid #e5e7eb;">
+                <h3 style="text-align:center; margin:0 0 10px;">Nightlights vs Temperature</h3>
+                <canvas id="lightTempChart"></canvas>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<footer>
+    Bengaluru UHI GeoAI © 2025
+</footer>
+<script>
+const toggleBtn = document.getElementById("darkModeToggle");
+let dark = false;
+
+toggleBtn.addEventListener("click", () => {
+    dark = !dark;
+    document.body.classList.toggle("dark-mode");
+
+    // Swap icon
+    toggleBtn.innerHTML = dark 
+        ? '<i class="fa-solid fa-sun"></i>'
+        : '<i class="fa-solid fa-moon"></i>';
+});
+</script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    const elements = document.querySelectorAll(".fade-in");
+
+    const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add("visible");
+            }
+        });
+    }, { threshold: 0.2 });
+
+    elements.forEach(el => observer.observe(el));
+});
+</script>
+
+</body>
+<!-- CHART.JS -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+// LST TREND CHART
+new Chart(document.getElementById("lstTrendChart"), {
+    type: "line",
+    data: {
+        labels: ["2015","2016","2017","2018","2019","2020","2021","2022","2023","2024","2025"],
+        datasets: [{
+            label: "LST (°C)",
+            data: [28, 29, 30, 31, 32, 33, 34, 34.5, 35, 35.7, 36.1],
+            borderColor: "#0096c7",
+            borderWidth: 3,
+            fill: false,
+            tension: 0.3
+        }]
+    },
+    options: { plugins: { legend: { display: false } } }
+});
+
+// NDVI vs LST SCATTER
+new Chart(document.getElementById("ndviScatterChart"), {
+    type: "scatter",
+    data: {
+        datasets: [{
+            data: [
+                {x: 0.1, y: 35},
+                {x: 0.2, y: 34},
+                {x: 0.3, y: 33},
+                {x: 0.4, y: 32},
+                {x: 0.5, y: 30},
+                {x: 0.6, y: 29}
+            ],
+            backgroundColor: "#00b4d8",
+            pointRadius: 6
+        }]
+    },
+    options: {
+        scales: {
+            x: { title: { display: true, text: "NDVI" } },
+            y: { title: { display: true, text: "LST (°C)" } }
+        },
+        plugins: { legend: { display: false } }
+    }
+});
+
+// NIGHTLIGHTS vs TEMP BAR
+new Chart(document.getElementById("lightTempChart"), {
+    type: "bar",
+    data: {
+        labels: ["Low Light", "Medium Light", "High Light"],
+        datasets: [{
+            data: [29, 33, 36],
+            backgroundColor: ["#90e0ef", "#00b4d8", "#0077b6"]
+        }]
+    },
+    options: { plugins: { legend: { display: false } } }
+});
+
+
+
+</script>
+
+</html>

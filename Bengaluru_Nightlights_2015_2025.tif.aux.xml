@@ -1,0 +1,12 @@
+<PAMDataset>
+  <PAMRasterBand band="1">
+    <Description>avg_rad</Description>
+    <Metadata>
+      <MDI key="STATISTICS_MINIMUM">1.7193433046341</MDI>
+      <MDI key="STATISTICS_MAXIMUM">98.822174072266</MDI>
+      <MDI key="STATISTICS_MEAN">27.061576553677</MDI>
+      <MDI key="STATISTICS_STDDEV">21.30050007988</MDI>
+      <MDI key="STATISTICS_VALID_PERCENT">100</MDI>
+    </Metadata>
+  </PAMRasterBand>
+</PAMDataset>

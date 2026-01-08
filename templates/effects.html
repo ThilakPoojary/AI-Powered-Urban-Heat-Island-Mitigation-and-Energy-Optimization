@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Heat Effects – Bengaluru UHI GeoAI</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght:300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+    <style>
+        :root {
+            --accent: #00b4d8;
+            --accent-dark: #0096c7;
+            --bg: #f5f7fa;
+            --text-main: #111827;
+            --text-muted: #6b7280;
+            --card: #ffffff;
+            --border: #e5e7eb;
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            font-family: "Poppins", sans-serif;
+            color: var(--text-main);
+        }
+
+        /* HEADER */
+        header {
+            background: linear-gradient(120deg, #0f172a, #0b6477);
+            padding: 20px 24px;
+            color: white;
+            text-align: center;
+            font-size: 24px;
+            font-weight: 800;
+        }
+
+        .title {
+            font-size: 32px;
+            font-weight: 800;
+            color: var(--accent-dark);
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        /* FILTER BUTTONS */
+        .filters {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .filter-btn {
+            border: 1px solid var(--border);
+            background: white;
+            padding: 8px 18px;
+            margin: 4px;
+            cursor: pointer;
+            border-radius: 999px;
+            font-size: 13px;
+            color: var(--text-muted);
+            transition: 0.25s;
+        }
+
+        .filter-btn.active,
+        .filter-btn:hover {
+            background: var(--accent-dark);
+            color: white;
+            border-color: var(--accent-dark);
+            box-shadow: 0 6px 16px rgba(0,150,199,0.25);
+        }
+
+        /* EFFECT CARDS GRID */
+        .effects-grid {
+            max-width: 1100px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 22px;
+            padding: 30px;
+        }
+
+        .effect-box {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 16px;
+            box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+            transition: 0.3s;
+            opacity: 0;
+            transform: translateY(18px);
+        }
+
+        .effect-box.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .effect-box:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 14px 26px rgba(0,0,0,0.15);
+        }
+
+        .effect-box img {
+            width: 100%;
+            border-radius: 12px;
+            transition: 0.3s;
+        }
+
+        .effect-box:hover img {
+            transform: scale(1.04);
+        }
+
+        .effect-box h3 {
+            font-size: 18px;
+            margin: 10px 0 6px;
+            color: var(--accent-dark);
+        }
+
+        .effect-box p {
+            margin: 0;
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+
+        .tag {
+            display: inline-block;
+            font-size: 10px;
+            padding: 3px 10px;
+            border-radius: 999px;
+            background: #e0f2fe;
+            color: #035d86;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        footer {
+            text-align: center;
+            padding: 16px;
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-top: 20px;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<header>
+    Bengaluru UHI – Effects of Urban Heat
+</header>
+
+<h1 class="title">Effects Caused by Urban Heat</h1>
+
+<!-- FILTER BUTTONS -->
+<div class="filters">
+    <button class="filter-btn active" data-type="all">All Effects</button>
+    <button class="filter-btn" data-type="environment">🌿 Environmental</button>
+    <button class="filter-btn" data-type="human">🧍 Human & Community</button>
+    <button class="filter-btn" data-type="economic">💰 Economic & Infrastructure</button>
+</div>
+
+<div class="effects-grid">
+
+    <!-- Each card now includes a data-category -->
+    <!-- Category tags included inside the card -->
+
+    <!-- ENVIRONMENTAL (1–10) -->
+    <div class="effect-box" data-category="environment">
+        <span class="tag">Environmental</span>
+        <img src="{{ url_for('static', filename='images/effect1.png') }}">
+        <h3>Increased Surface Temperature</h3>
+        <p>Urban materials absorb and retain heat, raising temperatures.</p>
+    </div>
+
+    <div class="effect-box" data-category="environment">
+        <span class="tag">Environmental</span>
+        <img src="{{ url_for('static', filename='images/effect2.png') }}">
+        <h3>Higher Air Pollution</h3>
+        <p>Heat reacts with pollutants to produce ozone and smog.</p>
+    </div>
+
+    <div class="effect-box" data-category="environment">
+        <span class="tag">Environmental</span>
+        <img src="{{ url_for('static', filename='images/effect3.png') }}">
+        <h3>Vegetation Stress</h3>
+        <p>Plants lose moisture faster, reducing green cover.</p>
+    </div>
+
+    <div class="effect-box" data-category="environment">
+        <span class="tag">Environmental</span>
+        <img src="{{ url_for('static', filename='images/effect4.png') }}">
+        <h3>Ozone Formation</h3>
+        <p>Heat accelerates ozone creation, worsening breathing issues.</p>
+    </div>
+
+    <div class="effect-box" data-category="environment">
+        <span class="tag">Environmental</span>
+        <img src="{{ url_for('static', filename='images/effect5.png') }}">
+        <h3>Poor Water Quality</h3>
+        <p>Hotter lakes hold less oxygen, harming aquatic life.</p>
+    </div>
+
+    <div class="effect-box" data-category="environment">
+        <span class="tag">Environmental</span>
+        <img src="{{ url_for('static', filename='images/effect6.png') }}">
+        <h3>Increased Evaporation</h3>
+        <p>Heat accelerates water loss from lakes and soil.</p>
+    </div>
+
+    <div class="effect-box" data-category="environment">
+        <span class="tag">Environmental</span>
+        <img src="{{ url_for('static', filename='images/effect16.png') }}">
+        <h3>Loss of Biodiversity</h3>
+        <p>Species decline as ecosystems heat up.</p>
+    </div>
+
+    <div class="effect-box" data-category="environment">
+        <span class="tag">Environmental</span>
+        <img src="{{ url_for('static', filename='images/effect17.png') }}">
+        <h3>Altered Rainfall Patterns</h3>
+        <p>Heat disrupts monsoon flow and rainfall.</p>
+    </div>
+
+    <div class="effect-box" data-category="environment">
+        <span class="tag">Environmental</span>
+        <img src="{{ url_for('static', filename='images/effect18.png') }}">
+        <h3>Soil Moisture Depletion</h3>
+        <p>High temperatures dry soil faster.</p>
+    </div>
+
+    <div class="effect-box" data-category="environment">
+        <span class="tag">Environmental</span>
+        <img src="{{ url_for('static', filename='images/effect19.png') }}">
+        <h3>Urban Wildfire Risk</h3>
+        <p>Dry vegetation & heat increase fire risks.</p>
+    </div>
+
+
+    <!-- HUMAN (11–20) -->
+    <div class="effect-box" data-category="human">
+        <span class="tag">Human & Community</span>
+        <img src="{{ url_for('static', filename='images/effect7.png') }}">
+        <h3>Heat Stress & Illness</h3>
+        <p>More cases of dehydration and heat stroke.</p>
+    </div>
+
+    <div class="effect-box" data-category="human">
+        <span class="tag">Human & Community</span>
+        <img src="{{ url_for('static', filename='images/effect8.png') }}">
+        <h3>Reduced Outdoor Comfort</h3>
+        <p>Walking and outdoor work become difficult.</p>
+    </div>
+
+    <div class="effect-box" data-category="human">
+        <span class="tag">Human & Community</span>
+        <img src="{{ url_for('static', filename='images/effect14.png') }}">
+        <h3>Heat-Related Sleep Issues</h3>
+        <p>Hot nights reduce sleep quality.</p>
+    </div>
+
+    <div class="effect-box" data-category="human">
+        <span class="tag">Human & Community</span>
+        <img src="{{ url_for('static', filename='images/effect21.png') }}">
+        <h3>Mental Fatigue & Irritability</h3>
+        <p>Heat increases frustration and stress.</p>
+    </div>
+
+    <div class="effect-box" data-category="human">
+        <span class="tag">Human & Community</span>
+        <img src="{{ url_for('static', filename='images/effect22.png') }}">
+        <h3>Poor School Performance</h3>
+        <p>Overheated classrooms reduce focus.</p>
+    </div>
+
+    <div class="effect-box" data-category="human">
+        <span class="tag">Human & Community</span>
+        <img src="{{ url_for('static', filename='images/effect23.png') }}">
+        <h3>Dehydration Risk</h3>
+        <p>Heat increases water loss during daily activity.</p>
+    </div>
+
+    <div class="effect-box" data-category="human">
+        <span class="tag">Human & Community</span>
+        <img src="{{ url_for('static', filename='images/effect24.png') }}">
+        <h3>Reduced Physical Activity</h3>
+        <p>Communities avoid walking & cycling.</p>
+    </div>
+
+    <div class="effect-box" data-category="human">
+        <span class="tag">Human & Community</span>
+        <img src="{{ url_for('static', filename='images/effect25.png') }}">
+        <h3>Higher Hospital Admissions</h3>
+        <p>Heatwaves increase emergency cases.</p>
+    </div>
+
+
+    <!-- ECONOMIC (21–30) -->
+    <div class="effect-box" data-category="economic">
+        <span class="tag">Economic & Infrastructure</span>
+        <img src="{{ url_for('static', filename='images/effect9.png') }}">
+        <h3>High Electricity Demand</h3>
+        <p>More AC usage during heat periods.</p>
+    </div>
+
+    <div class="effect-box" data-category="economic">
+        <span class="tag">Economic & Infrastructure</span>
+        <img src="{{ url_for('static', filename='images/effect10.png') }}">
+        <h3>Higher Energy Bills</h3>
+        <p>Cooling costs rise for all households.</p>
+    </div>
+
+    <div class="effect-box" data-category="economic">
+        <span class="tag">Economic & Infrastructure</span>
+        <img src="{{ url_for('static', filename='images/effect11.png') }}">
+        <h3>Road Damage</h3>
+        <p>Heat softens asphalt and weakens roads.</p>
+    </div>
+
+    <div class="effect-box" data-category="economic">
+        <span class="tag">Economic & Infrastructure</span>
+        <img src="{{ url_for('static', filename='images/effect26.png') }}">
+        <h3>Electronics Overheating</h3>
+        <p>Devices age faster due to heat.</p>
+    </div>
+
+    <div class="effect-box" data-category="economic">
+        <span class="tag">Economic & Infrastructure</span>
+        <img src="{{ url_for('static', filename='images/effect27.png') }}">
+        <h3>Railway Track Bending</h3>
+        <p>Metal tracks warp under extreme heat.</p>
+    </div>
+
+    <div class="effect-box" data-category="economic">
+        <span class="tag">Economic & Infrastructure</span>
+        <img src="{{ url_for('static', filename='images/effect28.png') }}">
+        <h3>Increased Water Supply Costs</h3>
+        <p>Heat demands more cooling water.</p>
+    </div>
+
+    <div class="effect-box" data-category="economic">
+        <span class="tag">Economic & Infrastructure</span>
+        <img src="{{ url_for('static', filename='images/effect29.png') }}">
+        <h3>Loss to Outdoor Businesses</h3>
+        <p>Tourism & vendors suffer during heat.</p>
+    </div>
+
+    <div class="effect-box" data-category="economic">
+        <span class="tag">Economic & Infrastructure</span>
+        <img src="{{ url_for('static', filename='images/effect30.png') }}">
+        <h3>Agricultural Productivity Loss</h3>
+        <p>Nearby farmlands see reduced crop output.</p>
+    </div>
+
+</div>
+
+<footer>Bengaluru GeoAI – UHI Effects © 2025</footer>
+
+
+<!-- FILTER SCRIPT + FADE-IN -->
+<script>
+    const buttons = document.querySelectorAll('.filter-btn');
+    const cards = document.querySelectorAll('.effect-box');
+
+    buttons.forEach(btn => {
+        btn.addEventListener('click', () => {
+
+            buttons.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            let type = btn.dataset.type;
+
+            cards.forEach(card => {
+                if (type === "all" || card.dataset.category === type) {
+                    card.style.display = "block";
+                    setTimeout(() => card.classList.add("visible"), 50);
+                } else {
+                    card.style.display = "none";
+                }
+            });
+        });
+    });
+
+    // Initial fade-in
+    window.onload = () => {
+        cards.forEach((c, i) => {
+            setTimeout(() => c.classList.add("visible"), i * 60);
+        });
+    };
+</script>
+
+</body>
+</html>
